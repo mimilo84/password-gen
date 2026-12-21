@@ -36,6 +36,7 @@
       padding: 8px;
     }
     label { display: block; margin: 10px 0; }
+    #length-number { width: 5em; }
     button { padding: 8px 14px; cursor: pointer; }
     #generate { width: 100%; margin-top: 12px; }
     #message { min-height: 1.2em; color: #b91c1c; }
@@ -52,8 +53,9 @@
     <p id="message" role="status"></p>
 
     <label>
-      Length: <span id="length-value">20</span>
-      <input id="length" type="range" min="4" max="64" value="20">
+      Length:
+      <input id="length-number" type="number" min="4" max="256" step="1" value="20" inputmode="numeric">
+      <input id="length" type="range" min="4" max="64" value="20" aria-label="Length slider">
     </label>
     <label><input id="lower" type="checkbox" checked> Lowercase (a-z)</label>
     <label><input id="upper" type="checkbox" checked> Uppercase (A-Z)</label>

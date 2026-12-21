@@ -39,8 +39,19 @@ function generatePassword(length, sets) {
 
 const passwordEl = document.getElementById("password");
 const lengthEl = document.getElementById("length");
-const lengthValueEl = document.getElementById("length-value");
+const lengthNumberEl = document.getElementById("length-number");
 const messageEl = document.getElementById("message");
+
+const MIN_LENGTH = Number(lengthNumberEl.min);
+const MAX_LENGTH = Number(lengthNumberEl.max);
+
+// Returns null for empty, fractional or out-of-range input.
+function readLength() {
+  const n = Number(lengthNumberEl.value);
+  if (lengthNumberEl.value === "" || !Number.isInteger(n)) return null;
+  if (n < MIN_LENGTH || n > MAX_LENGTH) return null;
+  return n;
+}
 
 function update() {
   const sets = Object.keys(SETS)
@@ -53,12 +64,38 @@ function update() {
     return;
   }
 
+  const length = readLength();
+  if (length === null) {
+    passwordEl.value = "";
+    messageEl.textContent = `Length must be a whole number from ${MIN_LENGTH} to ${MAX_LENGTH}.`;
+    return;
+  }
+
   messageEl.textContent = "";
-  passwordEl.value = generatePassword(Number(lengthEl.value), sets);
+  passwordEl.value = generatePassword(length, sets);
 }
 
 lengthEl.addEventListener("input", () => {
-  lengthValueEl.textContent = lengthEl.value;
+  lengthNumberEl.value = lengthEl.value;
+  update();
+});
+
+// The range input clamps values above its max, so the slider sits at the end for long lengths.
+lengthNumberEl.addEventListener("input", () => {
+  const length = readLength();
+  if (length !== null) lengthEl.value = length;
+  update();
+});
+
+// On blur or Enter, replace bad input with the nearest valid length.
+lengthNumberEl.addEventListener("change", () => {
+  if (readLength() !== null) return;
+  const n = Math.round(Number(lengthNumberEl.value));
+  const fixed = Number.isNaN(n) || lengthNumberEl.value === ""
+    ? Number(lengthEl.value)
+    : Math.min(MAX_LENGTH, Math.max(MIN_LENGTH, n));
+  lengthNumberEl.value = fixed;
+  lengthEl.value = fixed;
   update();
 });
 

@@ -4,7 +4,7 @@ A small web app that makes random passwords. It runs fully in the browser and wo
 
 ## Features
 
-- Length from 4 to 64 characters. The default is 20.
+- Length from 4 to 256 characters. The default is 20. The slider covers 4 to 64. Type in the box for longer passwords.
 - Pick any mix of lowercase, uppercase, digits and symbols.
 - Every chosen character type appears at least once.
 - Copy button.

@@ -1,5 +1,5 @@
 // Bump this on every release. A new name makes the browser fetch fresh files and drop the old cache.
-const CACHE = "password-gen-v2";
+const CACHE = "password-gen-v3";
 
 const FILES = [
   "./",
