@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Passwords">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f4f4f5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin: 0;
+      padding: 12px;
+    }
+    main {
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      width: fit-content;
+    }
+    h1 { font-size: 1.4rem; margin-top: 0; }
+    .output { display: flex; gap: 8px; }
+    #password {
+      flex: 1;
+      font-family: monospace;
+      font-size: 1rem;
+      padding: 8px;
+    }
+    label { display: block; margin: 10px 0; }
+    button { padding: 8px 14px; cursor: pointer; }
+    #generate { width: 100%; margin-top: 12px; }
+    #message { min-height: 1.2em; color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Password Generator</h1>
+
+    <div class="output">
+      <input id="password" type="text" readonly aria-label="Generated password">
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <p id="message" role="status"></p>
+
+    <label>
+      Length: <span id="length-value">20</span>
+      <input id="length" type="range" min="4" max="64" value="20">
+    </label>
+    <label><input id="lower" type="checkbox" checked> Lowercase (a-z)</label>
+    <label><input id="upper" type="checkbox" checked> Uppercase (A-Z)</label>
+    <label><input id="digits" type="checkbox" checked> Digits (0-9)</label>
+    <label><input id="symbols" type="checkbox" checked> Symbols (!@#$...)</label>
+
+    <button id="generate" type="button">Generate</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
