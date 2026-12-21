@@ -2,6 +2,8 @@
 
 A small web app that makes random passwords. It runs fully in the browser and works offline once loaded. You can install it as an app.
 
+**Use it here: https://mimilo84.github.io/password-gen/**
+
 ## Features
 
 - Length from 4 to 256 characters. The default is 20. The slider covers 4 to 64. Type in the box for longer passwords.
@@ -58,3 +60,7 @@ Needs Pillow (`pip install pillow`).
 ```sh
 python3 tools/make-icons.py
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
